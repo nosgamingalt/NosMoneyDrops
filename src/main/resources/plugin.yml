@@ -1,0 +1,54 @@
+name: MoneyDrops
+version: 1.2
+main: com.xl.moneydrops.MoneyDropsPlugin
+api-version: 1.21
+description: Drop money from mobs, collect with pouches, spend at shops!
+author: NOS
+depend: [Vault]
+
+commands:
+  moneydrops:
+    description: Opens the money deposit/withdraw GUI.
+    usage: /<command>
+    aliases: [md, money]
+    permission: moneydrops.deposit
+    permission-message: You do not have permission to use this command.
+  
+  pouch:
+    description: Money pouch commands.
+    usage: /<command> [deposit|withdraw|give <player>]
+    permission: moneydrops.pouch
+    permission-message: You do not have permission to use this command.
+  
+  shop:
+    description: Open the money shop.
+    usage: /<command> [reload]
+    aliases: [moneyshop, mshop]
+    permission: moneydrops.shop
+    permission-message: You do not have permission to use this command.
+
+permissions:
+  moneydrops.*:
+    description: Grants all MoneyDrops permissions
+    default: op
+    children:
+      moneydrops.deposit: true
+      moneydrops.pouch: true
+      moneydrops.shop: true
+      moneydrops.admin: true
+
+  moneydrops.deposit:
+    description: Allows depositing and withdrawing money
+    default: true
+
+  moneydrops.pouch:
+    description: Allows using money pouches
+    default: true
+
+  moneydrops.shop:
+    description: Allows using the money shop
+    default: true
+
+  moneydrops.admin:
+    description: Admin commands (reload, give pouch)
+    default: op

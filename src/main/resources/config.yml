@@ -1,0 +1,198 @@
+# MoneyDrops Configuration
+# All features can be toggled on/off
+
+# ===== FEATURE TOGGLES =====
+features:
+  money-pouch: true       # Enable money pouches that auto-collect drops
+  mob-scaling: true       # Enable harder mobs = more money
+  lucky-drops: true       # Enable rare bonus drops
+  shop: true              # Enable built-in shop system
+  death-penalty: true     # Enable dropping money on death
+
+# ===== MONEY POUCH SETTINGS =====
+money-pouch:
+  pickup-radius: 5.0      # Blocks radius to auto-collect money
+  capacity: 10000         # Maximum money a pouch can hold
+  craft-recipe: true      # Enable crafting recipe
+
+# ===== MOB VALUE SCALING =====
+# Format: mob_name: { min: X, max: Y }
+# Money dropped will be random between min and max
+mob-values:
+  # Passive mobs (easy kills)
+  passive:
+    chicken: { min: 1, max: 5 }
+    rabbit: { min: 1, max: 5 }
+    cod: { min: 1, max: 3 }
+    salmon: { min: 1, max: 5 }
+    tropical_fish: { min: 1, max: 3 }
+    cow: { min: 5, max: 15 }
+    pig: { min: 5, max: 15 }
+    sheep: { min: 5, max: 15 }
+    horse: { min: 10, max: 25 }
+    donkey: { min: 8, max: 20 }
+    mule: { min: 8, max: 20 }
+    llama: { min: 8, max: 20 }
+    goat: { min: 5, max: 15 }
+    turtle: { min: 5, max: 15 }
+    fox: { min: 5, max: 15 }
+    wolf: { min: 5, max: 15 }
+    cat: { min: 3, max: 10 }
+    ocelot: { min: 5, max: 15 }
+    parrot: { min: 3, max: 10 }
+    bee: { min: 5, max: 15 }
+    panda: { min: 10, max: 25 }
+    polar_bear: { min: 15, max: 35 }
+    dolphin: { min: 10, max: 25 }
+    squid: { min: 3, max: 10 }
+    glow_squid: { min: 5, max: 15 }
+    axolotl: { min: 5, max: 15 }
+    frog: { min: 3, max: 10 }
+    tadpole: { min: 1, max: 3 }
+    sniffer: { min: 20, max: 50 }
+    camel: { min: 15, max: 35 }
+    armadillo: { min: 5, max: 15 }
+  
+  # Hostile mobs (medium difficulty)
+  hostile:
+    zombie: { min: 5, max: 20 }
+    zombie_villager: { min: 10, max: 25 }
+    husk: { min: 8, max: 25 }
+    drowned: { min: 10, max: 30 }
+    skeleton: { min: 5, max: 25 }
+    stray: { min: 10, max: 30 }
+    wither_skeleton: { min: 25, max: 60 }
+    spider: { min: 5, max: 20 }
+    cave_spider: { min: 8, max: 25 }
+    creeper: { min: 10, max: 35 }
+    enderman: { min: 15, max: 50 }
+    witch: { min: 20, max: 60 }
+    slime: { min: 3, max: 15 }
+    magma_cube: { min: 5, max: 20 }
+    phantom: { min: 10, max: 30 }
+    blaze: { min: 20, max: 50 }
+    ghast: { min: 25, max: 60 }
+    silverfish: { min: 1, max: 5 }
+    endermite: { min: 3, max: 10 }
+    guardian: { min: 15, max: 40 }
+    shulker: { min: 30, max: 75 }
+    hoglin: { min: 20, max: 50 }
+    zoglin: { min: 25, max: 55 }
+    piglin: { min: 15, max: 40 }
+    piglin_brute: { min: 35, max: 80 }
+    zombified_piglin: { min: 10, max: 30 }
+    pillager: { min: 15, max: 40 }
+    vindicator: { min: 25, max: 60 }
+    vex: { min: 10, max: 30 }
+    breeze: { min: 30, max: 70 }
+    bogged: { min: 12, max: 35 }
+    
+  # Mini-bosses (hard)
+  miniboss:
+    elder_guardian: { min: 100, max: 250 }
+    evoker: { min: 75, max: 150 }
+    ravager: { min: 80, max: 200 }
+    warden: { min: 200, max: 500 }
+    
+  # Bosses (very hard)
+  boss:
+    wither: { min: 500, max: 1000 }
+    ender_dragon: { min: 1000, max: 2500 }
+
+# ===== LUCKY DROPS =====
+lucky-drops:
+  chance: 5.0             # Percentage chance (5% = 1 in 20 kills)
+  multiplier: 3.0         # Multiply base drop by this amount
+  message: "&6&l★ LUCKY DROP! &eYou got &a${amount}&e!"
+  sound: ENTITY_PLAYER_LEVELUP
+  particles: true         # Enable particle effects for lucky drops
+
+# ===== SHOP SETTINGS =====
+# Payment uses bank balance first, then physical nuggets if insufficient
+shop:
+  title: "&6&lMoney Shop"
+  rows: 4                 # GUI rows (1-6)
+  items:
+    diamond_sword:
+      slot: 10
+      material: DIAMOND_SWORD
+      price: 500
+      display-name: "&bDiamond Sword"
+      lore:
+        - "&7A powerful diamond sword"
+        - "&7Price: &a$500"
+    diamond_pickaxe:
+      slot: 11
+      material: DIAMOND_PICKAXE
+      price: 450
+      display-name: "&bDiamond Pickaxe"
+      lore:
+        - "&7A sturdy diamond pickaxe"
+        - "&7Price: &a$450"
+    diamond_chestplate:
+      slot: 12
+      material: DIAMOND_CHESTPLATE
+      price: 800
+      display-name: "&bDiamond Chestplate"
+      lore:
+        - "&7Strong diamond armor"
+        - "&7Price: &a$800"
+    golden_apple:
+      slot: 14
+      material: GOLDEN_APPLE
+      price: 100
+      display-name: "&6Golden Apple"
+      lore:
+        - "&7Restores health and gives absorption"
+        - "&7Price: &a$100"
+    enchanted_golden_apple:
+      slot: 15
+      material: ENCHANTED_GOLDEN_APPLE
+      price: 1000
+      display-name: "&d&lEnchanted Golden Apple"
+      lore:
+        - "&7The legendary Notch apple"
+        - "&7Price: &a$1000"
+    ender_pearl:
+      slot: 16
+      material: ENDER_PEARL
+      amount: 4
+      price: 50
+      display-name: "&5Ender Pearls (4)"
+      lore:
+        - "&7Teleport around the map"
+        - "&7Price: &a$50"
+    totem_of_undying:
+      slot: 22
+      material: TOTEM_OF_UNDYING
+      price: 2000
+      display-name: "&e&lTotem of Undying"
+      lore:
+        - "&7Saves you from death once"
+        - "&7Price: &a$2000"
+
+# ===== DEATH PENALTY =====
+death-penalty:
+  percentage: 10.0        # Percentage of balance to drop (0-100)
+  max-drop: 1000          # Maximum amount that can be dropped
+  min-balance: 100        # Don't apply penalty if balance below this
+  drop-as-nuggets: true   # Drop as physical nuggets (can be stolen by others)
+  message: "&cYou dropped &4${amount}&c on death!"
+  killer-message: "&aYou can pick up &e${amount}&a dropped by your victim!"
+
+# ===== MESSAGES =====
+messages:
+  prefix: "&6[MoneyDrops] &r"
+  money-earned: "&6You earned &a${amount}&6!"
+  deposited: "&aDeposited ${amount}!"
+  withdrawn: "&aWithdrew ${amount}!"
+  no-money-nuggets: "&cYou don't have any money nuggets."
+  pouch-collected: "&e+${amount} collected by pouch"
+  pouch-full: "&cYour money pouch is full!"
+  pouch-balance: "&6Pouch Balance: &a${amount}"
+  pouch-received: "&aYou received a Money Pouch!"
+  shop-purchase: "&aYou purchased ${item} for &e${price}&a!"
+  shop-no-funds: "&cYou don't have enough money! Need &e${price}&c."
+  feature-disabled: "&cThis feature is currently disabled."
+  reload-success: "&aConfiguration reloaded successfully!"
+  no-permission: "&cYou don't have permission to do that."
